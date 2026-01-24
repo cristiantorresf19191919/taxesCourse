@@ -1,0 +1,14 @@
+{
+  "VITA": "Volunteer Income Tax Assistance. A program offering free tax help to people who generally make $60,000 or less, persons with disabilities and limited English speaking taxpayers.",
+  "TCE": "Tax Counseling for the Elderly. A program that offers free tax help for all taxpayers, particularly those who are 60 years of age and older.",
+  "EIC": "Earned Income Credit. A refundable tax credit for low- to moderate-income working individuals and couples, particularly those with children.",
+  "AGI": "Adjusted Gross Income. Gross income minus adjustments to income.",
+  "MFJ": "Married Filing Jointly. A filing status for married couples who agree to file a joint return.",
+  "MFS": "Married Filing Separately. A filing status for married couples who choose to file separate returns.",
+  "HOH": "Head of Household. A filing status for unmarried individuals who pay more than half the cost of keeping up a home for a qualifying person.",
+  "QW": "Qualifying Widow(er). A filing status for a surviving spouse with a dependent child.",
+  "SSN": "Social Security Number. A nine-digit number issued to U.S. citizens, permanent residents, and temporary (working) residents.",
+  "ITIN": "Individual Taxpayer Identification Number. A tax processing number issued by the Internal Revenue Service.",
+  "ATIN": "Adoption Taxpayer Identification Number. A temporary nine-digit number issued by the IRS to individuals who are in the process of legally adopting a U.S. citizen or resident child.",
+  "PTIN": "Preparer Tax Identification Number. An identification number that all paid tax return preparers must use on U.S. federal tax returns or claims for refund."
+}
