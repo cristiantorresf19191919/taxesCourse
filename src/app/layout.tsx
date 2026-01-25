@@ -39,6 +39,9 @@ export default function RootLayout({
             </Link>
 
             <div className="flex items-center gap-2 sm:gap-4 flex-wrap sm:flex-nowrap min-w-0 shrink">
+               <Link href="/publication-4012/guide" className="text-sm font-medium text-slate-600 hover:text-slate-900 px-2 py-1.5 rounded-lg hover:bg-slate-100 transition-colors shrink-0">
+                4012 Guide
+              </Link>
                <HeroTracker />
                <LanguageToggle />
             </div>

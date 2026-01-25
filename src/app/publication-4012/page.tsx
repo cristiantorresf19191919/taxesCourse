@@ -4,8 +4,8 @@ import { useStore } from '@/store/useStore';
 import { pub4012Content, pub4012Definitions, pub4012TermOrder } from '@/data/pub4012';
 import { Abbreviation, AbbreviationText } from '@/components/Abbreviation';
 import { motion } from 'framer-motion';
-import { FileText, BookOpen, ExternalLink, HelpCircle, CheckCircle, AlertCircle, Info } from 'lucide-react';
-import { SmartText } from '@/components/SmartText';
+import Link from 'next/link';
+import { FileText, BookOpen, ExternalLink, BookMarked } from 'lucide-react';
 
 const container = {
   hidden: { opacity: 0 },
@@ -20,16 +20,6 @@ const item = {
   show: { opacity: 1, y: 0 },
 };
 
-const iconColors = [
-  'bg-blue-100 text-blue-600',
-  'bg-emerald-100 text-emerald-600',
-  'bg-amber-100 text-amber-600',
-  'bg-violet-100 text-violet-600',
-  'bg-rose-100 text-rose-600',
-  'bg-indigo-100 text-indigo-600',
-  'bg-teal-100 text-teal-600',
-  'bg-orange-100 text-orange-600',
-];
 
 export default function Publication4012Page() {
   const { language } = useStore();
@@ -89,63 +79,30 @@ export default function Publication4012Page() {
           </div>
         </motion.section>
 
-        {/* Main Content Sections */}
-        {c.sections.map((section, sectionIndex) => (
-          <motion.section 
-            key={sectionIndex} 
-            variants={item} 
-            className="space-y-6"
+        {/* Full guide CTA — content lives on /publication-4012/guide */}
+        <motion.section variants={item}>
+          <Link
+            href="/publication-4012/guide"
+            className="group flex flex-col sm:flex-row items-center gap-4 p-6 sm:p-8 rounded-2xl border border-indigo-200/80 bg-gradient-to-br from-indigo-50/80 to-white hover:from-indigo-100/80 hover:border-indigo-300/80 transition-all shadow-sm hover:shadow-md"
           >
-            <h2 className="text-xl sm:text-2xl font-display font-bold text-gray-900 flex items-center gap-2 sm:gap-3 flex-wrap">
-              <div className={`p-1.5 sm:p-2 rounded-xl shrink-0 ${iconColors[sectionIndex % iconColors.length]}`}>
-                {sectionIndex % 4 === 0 && <Info size={20} className="sm:w-[22px] sm:h-[22px]" />}
-                {sectionIndex % 4 === 1 && <CheckCircle size={20} className="sm:w-[22px] sm:h-[22px]" />}
-                {sectionIndex % 4 === 2 && <HelpCircle size={20} className="sm:w-[22px] sm:h-[22px]" />}
-                {sectionIndex % 4 === 3 && <AlertCircle size={20} className="sm:w-[22px] sm:h-[22px]" />}
-              </div>
-              <span>{section.heading}</span>
-            </h2>
-            
-            {/* Render content - check if it's markdown or plain text */}
-            <div className="bg-white rounded-xl sm:rounded-2xl p-4 sm:p-6 md:p-8 border border-gray-200/80 shadow-sm">
-              {section.content.includes('```') || section.content.includes('#') || section.content.includes('*') ? (
-                <SmartText content={section.content} language={lang} />
-              ) : (
-                <div className="prose prose-lg max-w-none">
-                  <p className="text-base sm:text-lg text-gray-700 leading-relaxed whitespace-pre-line">
-                    <AbbreviationText text={section.content} language={lang} termOrder={pub4012TermOrder} definitions={defs} />
-                  </p>
-                </div>
-              )}
+            <div className="p-3 rounded-xl bg-indigo-100 text-indigo-600 group-hover:bg-indigo-200/80 transition-colors shrink-0">
+              <BookMarked size={28} className="sm:w-8 sm:h-8" />
             </div>
-
-            {/* Subsections */}
-            {section.subsections && section.subsections.length > 0 && (
-              <div className="space-y-4 mt-6">
-                {section.subsections.map((subsection, subIndex) => (
-                  <motion.div
-                    key={subIndex}
-                    variants={item}
-                    className="bg-gray-50 rounded-xl p-4 sm:p-5 border border-gray-200/60"
-                  >
-                    <h3 className="text-lg sm:text-xl font-display font-semibold text-gray-900 mb-2 sm:mb-3">
-                      {subsection.heading}
-                    </h3>
-                    <div className="prose prose-lg max-w-none">
-                      {subsection.content.includes('```') || subsection.content.includes('#') || subsection.content.includes('*') ? (
-                        <SmartText content={subsection.content} language={lang} />
-                      ) : (
-                        <p className="text-base text-gray-700 leading-relaxed whitespace-pre-line">
-                          <AbbreviationText text={subsection.content} language={lang} termOrder={pub4012TermOrder} definitions={defs} />
-                        </p>
-                      )}
-                    </div>
-                  </motion.div>
-                ))}
-              </div>
-            )}
-          </motion.section>
-        ))}
+            <div className="text-center sm:text-left min-w-0">
+              <h2 className="text-lg sm:text-xl font-display font-bold text-gray-900 mb-1">
+                {lang === 'en' ? 'Full guide with sidebar navigation' : 'Guía completa con navegación'}
+              </h2>
+              <p className="text-sm sm:text-base text-gray-600">
+                {lang === 'en'
+                  ? 'Browse all topics, images, and jump to any section from the left sidebar.'
+                  : 'Explora todos los temas e imágenes y salta a cualquier sección desde la barra lateral.'}
+              </p>
+            </div>
+            <span className="text-indigo-600 font-medium text-sm shrink-0 group-hover:underline">
+              {lang === 'en' ? 'Open guide →' : 'Abrir guía →'}
+            </span>
+          </Link>
+        </motion.section>
 
         {/* Abbreviations note */}
         <motion.section variants={item} className="rounded-xl sm:rounded-2xl bg-gray-100/80 border border-gray-200 p-4 sm:p-6">

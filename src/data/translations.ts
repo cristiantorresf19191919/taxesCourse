@@ -59,6 +59,14 @@ export const translations = {
             title: "Access Denied",
             message: "You need to complete the previous modules to unlock this training. Keep going, Tax Hero!",
             returnToMap: "Return to Map"
+        },
+        guide: {
+            backToPub: "Publication 4012",
+            contents: "Contents",
+            loadingGuide: "Loading guide…",
+            couldNotLoad: "Could not load guide:",
+            guideContent: "Guide content",
+            selectTopic: "Select a topic from the sidebar."
         }
     },
     es: {
@@ -121,6 +129,14 @@ export const translations = {
             title: "Acceso Denegado",
             message: "Debes completar los módulos anteriores para desbloquear esta formación. ¡Sigue así, Tax Hero!",
             returnToMap: "Volver al Mapa"
+        },
+        guide: {
+            backToPub: "Publication 4012",
+            contents: "Contenido",
+            loadingGuide: "Cargando guía…",
+            couldNotLoad: "No se pudo cargar la guía:",
+            guideContent: "Contenido de la guía",
+            selectTopic: "Selecciona un tema de la barra lateral."
         }
     }
 };

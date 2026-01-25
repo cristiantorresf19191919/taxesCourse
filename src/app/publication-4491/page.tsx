@@ -3,8 +3,10 @@
 import { useStore } from '@/store/useStore';
 import { pub4491Content, pub4491Definitions, pub4491TermOrder } from '@/data/pub4491';
 import { Abbreviation, AbbreviationText } from '@/components/Abbreviation';
+import { Publication4491Content } from '@/components/Publication4491Content';
 import { motion } from 'framer-motion';
-import { FileText, Shield, BookOpen, AlertTriangle, ExternalLink, Scale } from 'lucide-react';
+import Link from 'next/link';
+import { FileText, Shield, BookOpen, AlertTriangle, ExternalLink, Scale, BookMarked } from 'lucide-react';
 
 const container = {
   hidden: { opacity: 0 },
@@ -60,7 +62,7 @@ export default function Publication4491Page() {
         variants={container}
         initial="hidden"
         animate="show"
-        className="space-y-10 sm:space-y-14 max-w-3xl mx-auto"
+        className="space-y-10 sm:space-y-14 max-w-5xl mx-auto"
       >
         {/* Overview */}
         <motion.section variants={item} className="space-y-4">
@@ -120,6 +122,31 @@ export default function Publication4491Page() {
           </p>
         </motion.section>
 
+        {/* Full guide CTA — content lives on /publication-4491/guide */}
+        <motion.section variants={item}>
+          <Link
+            href="/publication-4491/guide"
+            className="group flex flex-col sm:flex-row items-center gap-4 p-6 sm:p-8 rounded-2xl border border-blue-200/80 bg-gradient-to-br from-blue-50/80 to-white hover:from-blue-100/80 hover:border-blue-300/80 transition-all shadow-sm hover:shadow-md"
+          >
+            <div className="p-3 rounded-xl bg-blue-100 text-blue-600 group-hover:bg-blue-200/80 transition-colors shrink-0">
+              <BookMarked size={28} className="sm:w-8 sm:h-8" />
+            </div>
+            <div className="text-center sm:text-left min-w-0">
+              <h2 className="text-lg sm:text-xl font-display font-bold text-gray-900 mb-1">
+                {lang === 'en' ? 'Full guide with sidebar navigation' : 'Guía completa con navegación'}
+              </h2>
+              <p className="text-sm sm:text-base text-gray-600">
+                {lang === 'en'
+                  ? 'Browse all topics, images, and jump to any section from the left sidebar.'
+                  : 'Explora todos los temas e imágenes y salta a cualquier sección desde la barra lateral.'}
+              </p>
+            </div>
+            <span className="text-blue-600 font-medium text-sm shrink-0 group-hover:underline">
+              {lang === 'en' ? 'Open guide →' : 'Abrir guía →'}
+            </span>
+          </Link>
+        </motion.section>
+
         {/* Certification */}
         <motion.section variants={item} className="space-y-4">
           <h2 className="text-xl sm:text-2xl font-display font-bold text-gray-900 flex items-center gap-2 sm:gap-3 flex-wrap">
@@ -163,6 +190,21 @@ export default function Publication4491Page() {
                 {idx < arr.length - 1 && <span className="text-gray-400" aria-hidden>, </span>}
               </span>
             ))}
+          </div>
+        </motion.section>
+
+        {/* Full Publication Content */}
+        <motion.section variants={item} className="space-y-6">
+          <div className="flex items-center justify-between flex-wrap gap-4">
+            <h2 className="text-xl sm:text-2xl font-display font-bold text-gray-900 flex items-center gap-2 sm:gap-3 flex-wrap">
+              <div className="p-1.5 sm:p-2 rounded-xl bg-indigo-100 text-indigo-600 shrink-0">
+                <BookOpen size={20} className="sm:w-[22px] sm:h-[22px]" />
+              </div>
+              <span>{lang === 'en' ? 'Complete Publication 4491 Content' : 'Contenido Completo de la Publication 4491'}</span>
+            </h2>
+          </div>
+          <div className="w-full">
+            <Publication4491Content />
           </div>
         </motion.section>
 

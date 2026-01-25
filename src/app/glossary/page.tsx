@@ -3,6 +3,7 @@
 import { useStore } from '@/store/useStore';
 import { pub4491Definitions, pub4491TermOrder } from '@/data/pub4491';
 import { Abbreviation } from '@/components/Abbreviation';
+import { slugifyTerm } from '@/lib/utils';
 import { motion } from 'framer-motion';
 import { BookOpen } from 'lucide-react';
 import Link from 'next/link';
@@ -18,8 +19,8 @@ export default function GlossaryPage() {
   const heading = lang === 'en' ? 'Tax Hero Glossary' : 'Glosario Tax Hero';
   const subheading =
     lang === 'en'
-      ? 'Hover any term to see its definition. All abbreviations have English and Spanish definitions.'
-      : 'Pase el cursor sobre cualquier término para ver su definición. Todas las abreviaturas tienen definiciones en inglés y español.';
+      ? 'Hover any term to see its definition. Click terms in the guide to jump here. All abbreviations have English and Spanish definitions.'
+      : 'Pase el cursor sobre cualquier término para ver su definición. Haga clic en los términos de la guía para saltar aquí. Todas las abreviaturas tienen definiciones en inglés y español.';
   const colEn = lang === 'en' ? 'English' : 'Inglés';
   const colEs = lang === 'en' ? 'Spanish' : 'Español';
   const backLabel = lang === 'en' ? 'Back to Home' : 'Volver al Inicio';
@@ -62,7 +63,7 @@ export default function GlossaryPage() {
             </thead>
             <tbody>
               {terms.map((term) => (
-                <tr key={term} className="border-b border-gray-100 hover:bg-gray-50/50">
+                <tr key={term} id={slugifyTerm(term)} className="border-b border-gray-100 hover:bg-gray-50/50 scroll-mt-24">
                   <td className="px-4 py-3 sm:px-6 sm:py-4 align-top text-sm sm:text-base">
                     <Abbreviation term={term} language={lang}>
                       {term}

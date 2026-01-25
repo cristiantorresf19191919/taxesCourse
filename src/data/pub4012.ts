@@ -14,18 +14,14 @@ export const pub4012Definitions: Record<Pub4012Lang, Record<string, string>> = {
   },
 };
 
-/** Publication 4012 content structure - to be populated with extracted PDF content */
+/** Publication 4012 content structure - full PDF extracted to HTML in public/p4012.html */
 export const pub4012Content: Record<
   Pub4012Lang,
   {
     title: string;
     subtitle: string;
     overview: { heading: string; body: string };
-    sections: Array<{
-      heading: string;
-      content: string;
-      subsections?: Array<{ heading: string; content: string }>;
-    }>;
+    fullPublication: { heading: string; intro: string; openInNewTabLabel: string };
     abbreviations: { heading: string; subheading: string };
     cta: { label: string; url: string };
   }
@@ -37,21 +33,18 @@ export const pub4012Content: Record<
       heading: 'Overview',
       body: 'Publication 4012 is the VITA/TCE Volunteer Resource Guide for tax year reference. It provides job aids, scope of service, frequent taxpayer inquiries, quality site requirements, identity theft job aids, and other essential reference materials for VITA/TCE volunteers.',
     },
-    sections: [
-      // This will be populated with extracted PDF content
-      // For now, placeholder structure
-      {
-        heading: 'Content Loading',
-        content: 'The content from Publication 4012 PDF is being processed. Please check back soon or use the download link below to access the PDF directly.',
-      },
-    ],
+    fullPublication: {
+      heading: 'Full Publication (PDF → HTML)',
+      intro: 'Below is the complete Publication 4012 content extracted from the PDF, including all text and images. Scroll to browse or open in a new tab for full-width viewing.',
+      openInNewTabLabel: 'Open full publication in new tab',
+    },
     abbreviations: {
       heading: 'Abbreviations',
       subheading: 'Hover or focus any highlighted term to see its definition.',
     },
-    cta: { 
-      label: 'Download Publication 4012 (PDF)', 
-      url: 'https://www.irs.gov/pub/irs-pdf/p4012.pdf' 
+    cta: {
+      label: 'Download Publication 4012 (PDF)',
+      url: 'https://www.irs.gov/pub/irs-pdf/p4012.pdf',
     },
   },
   es: {
@@ -61,19 +54,18 @@ export const pub4012Content: Record<
       heading: 'Resumen',
       body: 'La Publication 4012 es la Guía de Recursos para Voluntarios VITA/TCE para referencia del año fiscal. Proporciona ayudas de trabajo, alcance del servicio, preguntas frecuentes de contribuyentes, requisitos de calidad del sitio, ayudas de trabajo sobre robo de identidad y otros materiales de referencia esenciales para voluntarios VITA/TCE.',
     },
-    sections: [
-      {
-        heading: 'Cargando Contenido',
-        content: 'El contenido del PDF de Publication 4012 se está procesando. Por favor, vuelva pronto o use el enlace de descarga a continuación para acceder al PDF directamente.',
-      },
-    ],
+    fullPublication: {
+      heading: 'Publicación Completa (PDF → HTML)',
+      intro: 'A continuación figura el contenido completo de la Publication 4012 extraído del PDF, incluidos todos los textos e imágenes. Desplázate para explorar o ábrelo en una nueva pestaña para verlo a ancho completo.',
+      openInNewTabLabel: 'Abrir publicación completa en nueva pestaña',
+    },
     abbreviations: {
       heading: 'Abreviaturas',
       subheading: 'Pase el cursor o enfoque cualquier término resaltado para ver su definición.',
     },
-    cta: { 
-      label: 'Descargar Publication 4012 (PDF)', 
-      url: 'https://www.irs.gov/pub/irs-pdf/p4012.pdf' 
+    cta: {
+      label: 'Descargar Publication 4012 (PDF)',
+      url: 'https://www.irs.gov/pub/irs-pdf/p4012.pdf',
     },
   },
 };
