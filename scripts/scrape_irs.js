@@ -30,10 +30,10 @@ async function scrapeSitemap() {
 
     const modules = [];
     const processedUrls = new Set();
-    
+
     // Select all links in the main content area
     // The structure seems to be lists under h2 headers
-    
+
     // We'll traverse the structure to find "Basic Menu" and "Advanced Menu"
     // Since the HTML structure might be a bit loose, we'll look for headers and then links following them.
 
@@ -43,35 +43,35 @@ async function scrapeSitemap() {
     $('h2').each((i, el) => {
         const sectionTitle = $(el).text().trim().replace(':', '');
         let difficulty = 'General';
-        
+
         if (sectionTitle.includes('Basic')) difficulty = 'Basic';
         else if (sectionTitle.includes('Advanced')) difficulty = 'Advanced';
         else if (sectionTitle.includes('Military')) difficulty = 'Military';
         else if (sectionTitle.includes('International')) difficulty = 'International';
-        
+
         // Find the next UL or links until the next H2
         let nextEl = $(el).next();
-        
+
         // Sometimes there are divs or other wrappers. 
         // We will just look for all 'a' tags that are siblings until the next h2
         // Or contained in the next sibling element if it is a container
-        
+
         // Simplified approach: Find all links in the following elements that are not H2
         // But cheerio 'nextUntil' is useful here
-        
+
         // Actually, looking at the raw content provided earlier, it seems the links are directly following or in a list.
         // Let's grab all links and categorize them if possible, or just grab them all.
-        
+
         // Refined approach: Grab links that look like workouts (contain 'Workout' text or similar)
         // and assign difficulty based on the preceding header.
-        
+
         // However, the text might be just "Filing Status Workout".
-        
+
     });
 
     // Fallback: Just grab all links that look like course content and categorize by URL or text
     const links = $('a');
-    
+
     let currentSection = 'General';
 
     // We need to be more robust. Let's find h2s and the links after them.
@@ -85,14 +85,14 @@ async function scrapeSitemap() {
         } else if (el.tagName === 'a') {
             const linkText = $(el).text().trim();
             const href = $(el).attr('href');
-            
+
             if (href && href.includes('.jsp') && (linkText.includes('Workout') || linkText.includes('Completing the Return'))) {
-               
+
                 const fullUrl = href.startsWith('http') ? href : BASE_URL + href;
-                
+
                 // Avoid duplicates
                 if (processedUrls.has(fullUrl)) return;
-                
+
                 // Identify ID from URL (e.g., 14_01_005.jsp)
                 const idMatch = href.match(/(\d{2}_\d{2}_\d{3})/);
                 const id = idMatch ? idMatch[1] : `custom-${Math.random().toString(36).substr(2, 9)}`;
@@ -105,7 +105,7 @@ async function scrapeSitemap() {
                     content_en: '',
                     glossary_terms: [],
                 });
-                
+
                 processedUrls.add(fullUrl);
             }
         }
@@ -124,17 +124,68 @@ async function scrapeModuleContent(module) {
     // We'll convert the whole body or main content div to markdown.
     // Based on typical government sites, looking for a main content container.
     // We will try to exclude nav bars.
-    
+
     // Removing navigation specific elements if identifiable
     $('script').remove();
     $('style').remove();
     $('nav').remove();
     $('.header').remove();
     $('.footer').remove();
-    
+
     // Select body text. refine selector if needed after first run.
-    const contentHtml = $('body').html(); 
-    module.content_en = turndownService.turndown(contentHtml);
+    const contentHtml = $('body').html();
+    let markdown = turndownService.turndown(contentHtml);
+
+    // Clean up IRS specific links to internal app links
+    // Convert 01_01_005.jsp?level=basic -> 01_01_005
+    markdown = markdown.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (match, text, url) => {
+        if (url && url.includes('.jsp')) {
+            const idMatch = url.match(/(\d{2}_\d{2}_\d{3})/);
+            if (idMatch) {
+                return `[${text}](${idMatch[1]})`;
+            }
+        }
+        return match;
+    });
+
+    module.content_en = markdown;
+
+    // --- Scrape Spanish Content ---
+    let esUrl = module.url;
+    if (module.url.includes('level=basic')) esUrl = module.url.replace('level=basic', 'level=basic_es');
+    else if (module.url.includes('level=advanced')) esUrl = module.url.replace('level=advanced', 'level=advanced_es');
+    else if (module.url.includes('level=military')) esUrl = module.url.replace('level=military', 'level=military_es');
+    else if (module.url.includes('level=international')) esUrl = module.url.replace('level=international', 'level=international_es');
+
+    if (esUrl !== module.url) {
+        console.log(`Scraping Spanish version (${esUrl})...`);
+        const $es = await fetchPage(esUrl);
+        if ($es) {
+            // Clean Spanish content
+            $es('script').remove();
+            $es('style').remove();
+            $es('nav').remove();
+            $es('.header').remove();
+            $es('.footer').remove();
+
+            let esMarkdown = turndownService.turndown($es('body').html());
+            esMarkdown = esMarkdown.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (match, text, url) => {
+                if (url && url.includes('.jsp')) {
+                    const idMatch = url.match(/(\d{2}_\d{2}_\d{3})/);
+                    if (idMatch) {
+                        return `[${text}](${idMatch[1]})`;
+                    }
+                }
+                return match;
+            });
+            module.content_es = esMarkdown;
+        } else {
+            console.log("Spanish content not found, using placeholder.");
+            module.content_es = `[Translation missing for this module] \n\n ${module.content_en}`;
+        }
+    } else {
+        module.content_es = module.content_en;
+    }
 
     // Extract potential glossary terms (simulated)
     // In a real scenario we'd look for specific patterns or a glossary page.
@@ -167,10 +218,10 @@ async function scrapeGlossary() {
 
 async function main() {
     const modules = await scrapeSitemap();
-    
+
     // Limit to first 5 for testing/speed if needed, but let's try all since there aren't too many
     // const limitedModules = modules.slice(0, 5); 
-    
+
     for (const mod of modules) {
         await scrapeModuleContent(mod);
         // Be nice to the server
@@ -180,7 +231,7 @@ async function main() {
     const glossary = await scrapeGlossary();
 
     const dataDir = path.join(__dirname, '../src/data');
-    if (!fs.existsSync(dataDir)){
+    if (!fs.existsSync(dataDir)) {
         fs.mkdirSync(dataDir, { recursive: true });
     }
 

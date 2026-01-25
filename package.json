@@ -6,7 +6,11 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "extract-pdf": "node scripts/extract_pdf.js",
+    "extract-pdf:4012": "node scripts/extract_pdf.js p4012",
+    "extract-pdf:4491": "node scripts/extract_pdf.js p4491",
+    "process-p4012": "node scripts/process_extracted_content.js"
   },
   "dependencies": {
     "@radix-ui/react-hover-card": "^1.1.15",
@@ -21,11 +25,13 @@
     "next": "16.1.4",
     "react": "19.2.3",
     "react-dom": "19.2.3",
+    "react-markdown": "^10.1.0",
     "tailwind-merge": "^3.4.0",
     "turndown": "^7.2.2",
     "zustand": "^5.0.10"
   },
   "devDependencies": {
+    "pdf-parse": "^1.1.1",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",

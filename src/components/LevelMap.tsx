@@ -2,16 +2,23 @@
 
 import { useStore } from '@/store/useStore';
 import curriculum from '../data/curriculum.json';
+import { translations, Language } from '@/data/translations';
 import { cn } from '@/lib/utils';
 import { Lock, CheckCircle, Star, Play } from 'lucide-react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 
 export function LevelMap() {
-  const { completedModules } = useStore();
+  const { completedModules, language } = useStore();
+  const t = translations[language];
 
-  // Group modules by difficulty/level
-  const levels = ['Basic', 'Advanced', 'Military', 'International'];
+  const levels = ['Basic', 'Advanced', 'Military', 'International'] as const;
+  const masterKeys: Record<(typeof levels)[number], keyof typeof t.levelMap> = {
+    Basic: 'masterBasic',
+    Advanced: 'masterAdvanced',
+    Military: 'masterMilitary',
+    International: 'masterInternational',
+  };
 
   interface Module {
     id: string;
@@ -43,7 +50,7 @@ export function LevelMap() {
       variants={container}
       initial="hidden"
       animate="show"
-      className="flex flex-col gap-12 max-w-2xl mx-auto py-12 px-4"
+      className="flex flex-col gap-8 sm:gap-10 md:gap-12 max-w-2xl mx-auto py-8 sm:py-10 md:py-12 px-3 sm:px-4 w-full min-w-0"
     >
       {levels.map((level, levelIndex) => {
         const modules = (curriculum.modules as Module[]).filter(m => m.difficulty === level);
@@ -53,23 +60,23 @@ export function LevelMap() {
           <div key={level} className="relative">
             {/* Level Connector Line */}
             {levelIndex < levels.length - 1 && (
-               <div className="absolute left-8 top-16 bottom-[-48px] w-1 bg-gray-200 -z-10" />
+               <div className="absolute left-6 sm:left-8 top-14 sm:top-16 bottom-[-32px] sm:bottom-[-48px] w-1 bg-gray-200 -z-10" />
             )}
 
             <motion.div 
               variants={item}
-              className="flex items-center gap-4 mb-6"
+              className="flex items-center gap-3 sm:gap-4 mb-4 sm:mb-6"
             >
-              <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-white shadow-lg shadow-blue-500/20 z-10">
-                <span className="text-xl font-bold">{levelIndex + 1}</span>
+              <div className="w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 rounded-xl sm:rounded-2xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-white shadow-lg shadow-blue-500/20 z-10 shrink-0">
+                <span className="text-lg sm:text-xl font-bold">{levelIndex + 1}</span>
               </div>
-              <div>
-                <h2 className="text-2xl font-bold text-gray-900">{level} Training</h2>
-                <p className="text-gray-500">Master the {level.toLowerCase()} tax concepts</p>
+              <div className="min-w-0">
+                <h2 className="text-xl sm:text-2xl font-bold text-gray-900">{t.levelMap[level.toLowerCase() as keyof typeof t.levelMap] || level} {t.levelMap.training}</h2>
+                <p className="text-sm sm:text-base text-gray-500">{t.levelMap[masterKeys[level]] ?? `${t.levelMap.master} ${t.levelMap[level.toLowerCase() as keyof typeof t.levelMap] || level} ${t.levelMap.concepts}`}</p>
               </div>
             </motion.div>
 
-            <div className="space-y-4 ml-8">
+            <div className="space-y-3 sm:space-y-4 ml-4 sm:ml-6 md:ml-8">
               {modules.map((module, i) => {
                 const isCompleted = completedModules.includes(module.id);
                 
@@ -90,7 +97,7 @@ export function LevelMap() {
                     whileHover={isUnlocked ? { scale: 1.02, x: 5 } : {}}
                     whileTap={isUnlocked ? { scale: 0.98 } : {}}
                     className={cn(
-                      "group relative flex items-center gap-4 p-4 rounded-xl border-2 transition-colors duration-300",
+                      "group relative flex items-center gap-3 sm:gap-4 p-3 sm:p-4 rounded-xl border-2 transition-colors duration-300",
                       isCompleted 
                         ? "bg-green-50 border-green-200" 
                         : isUnlocked 
@@ -105,15 +112,15 @@ export function LevelMap() {
                       {isCompleted ? <CheckCircle size={20} /> : isUnlocked ? <Play size={20} className="ml-1" /> : <Lock size={20} />}
                     </div>
                     
-                    <div className="flex-1">
-                      <h3 className={cn("font-bold text-sm", isCompleted ? "text-green-800" : "text-gray-900")}>
+                    <div className="flex-1 min-w-0">
+                      <h3 className={cn("font-bold text-sm break-words", isCompleted ? "text-green-800" : "text-gray-900")}>
                         {module.title}
                       </h3>
                       {isUnlocked && !isCompleted && (
-                         <p className="text-xs text-blue-600 font-medium mt-0.5">Ready to start (+100 XP)</p>
+                         <p className="text-xs text-blue-600 font-medium mt-0.5">{t.levelMap.ready} (+100 XP)</p>
                       )}
                       {isCompleted && (
-                         <p className="text-xs text-green-600 font-medium mt-0.5">Completed</p>
+                         <p className="text-xs text-green-600 font-medium mt-0.5">{t.levelMap.completed}</p>
                       )}
                     </div>
 
