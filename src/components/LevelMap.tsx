@@ -60,7 +60,7 @@ export function LevelMap() {
           <div key={level} className="relative">
             {/* Level Connector Line */}
             {levelIndex < levels.length - 1 && (
-               <div className="absolute left-6 sm:left-8 top-14 sm:top-16 bottom-[-32px] sm:bottom-[-48px] w-1 bg-gray-200 -z-10" />
+               <div className="absolute left-6 sm:left-8 top-14 sm:top-16 bottom-[-32px] sm:bottom-[-48px] w-1 bg-gray-200 dark:bg-slate-700 -z-10" />
             )}
 
             <motion.div 
@@ -71,8 +71,8 @@ export function LevelMap() {
                 <span className="text-lg sm:text-xl font-bold">{levelIndex + 1}</span>
               </div>
               <div className="min-w-0">
-                <h2 className="text-xl sm:text-2xl font-bold text-gray-900">{t.levelMap[level.toLowerCase() as keyof typeof t.levelMap] || level} {t.levelMap.training}</h2>
-                <p className="text-sm sm:text-base text-gray-500">{t.levelMap[masterKeys[level]] ?? `${t.levelMap.master} ${t.levelMap[level.toLowerCase() as keyof typeof t.levelMap] || level} ${t.levelMap.concepts}`}</p>
+                <h2 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">{t.levelMap[level.toLowerCase() as keyof typeof t.levelMap] || level} {t.levelMap.training}</h2>
+                <p className="text-sm sm:text-base text-gray-500 dark:text-slate-400">{t.levelMap[masterKeys[level]] ?? `${t.levelMap.master} ${t.levelMap[level.toLowerCase() as keyof typeof t.levelMap] || level} ${t.levelMap.concepts}`}</p>
               </div>
             </motion.div>
 
@@ -99,28 +99,28 @@ export function LevelMap() {
                     className={cn(
                       "group relative flex items-center gap-3 sm:gap-4 p-3 sm:p-4 rounded-xl border-2 transition-colors duration-300",
                       isCompleted 
-                        ? "bg-green-50 border-green-200" 
+                        ? "bg-green-50 dark:bg-green-900/20 border-green-200 dark:border-green-800" 
                         : isUnlocked 
-                          ? "bg-white border-gray-200 hover:border-blue-400 hover:shadow-md cursor-pointer" 
-                          : "bg-gray-50 border-gray-100 opacity-60 cursor-not-allowed grayscale"
+                          ? "bg-white dark:bg-slate-800 border-gray-200 dark:border-slate-700 hover:border-blue-400 dark:hover:border-blue-500 hover:shadow-md cursor-pointer" 
+                          : "bg-gray-50 dark:bg-slate-900 border-gray-100 dark:border-slate-800 opacity-60 cursor-not-allowed grayscale"
                     )}
                   >
                     <div className={cn(
                       "w-10 h-10 rounded-full flex items-center justify-center transition-colors",
-                      isCompleted ? "bg-green-500 text-white" : isUnlocked ? "bg-blue-100 text-blue-600 group-hover:bg-blue-600 group-hover:text-white" : "bg-gray-200 text-gray-400"
+                      isCompleted ? "bg-green-500 dark:bg-green-600 text-white" : isUnlocked ? "bg-blue-100 dark:bg-blue-900/50 text-blue-600 dark:text-blue-400 group-hover:bg-blue-600 dark:group-hover:bg-blue-500 group-hover:text-white" : "bg-gray-200 dark:bg-slate-700 text-gray-400 dark:text-slate-500"
                     )}>
                       {isCompleted ? <CheckCircle size={20} /> : isUnlocked ? <Play size={20} className="ml-1" /> : <Lock size={20} />}
                     </div>
                     
                     <div className="flex-1 min-w-0">
-                      <h3 className={cn("font-bold text-sm break-words", isCompleted ? "text-green-800" : "text-gray-900")}>
+                      <h3 className={cn("font-bold text-sm break-words", isCompleted ? "text-green-800 dark:text-green-300" : "text-gray-900 dark:text-white")}>
                         {module.title}
                       </h3>
                       {isUnlocked && !isCompleted && (
-                         <p className="text-xs text-blue-600 font-medium mt-0.5">{t.levelMap.ready} (+100 XP)</p>
+                         <p className="text-xs text-blue-600 dark:text-blue-400 font-medium mt-0.5">{t.levelMap.ready} (+100 XP)</p>
                       )}
                       {isCompleted && (
-                         <p className="text-xs text-green-600 font-medium mt-0.5">{t.levelMap.completed}</p>
+                         <p className="text-xs text-green-600 dark:text-green-400 font-medium mt-0.5">{t.levelMap.completed}</p>
                       )}
                     </div>
 

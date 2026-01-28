@@ -3,7 +3,7 @@
 import { useEffect, useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { HtmlContent } from './HtmlContent';
-import { Loader2 } from 'lucide-react';
+import { Circles } from 'react-loader-spinner';
 import { pub4491Toc, type TocEntry } from '@/data/pub4491Toc';
 import { pub4491Definitions, pub4491TermOrder } from '@/data/pub4491';
 import { useStore } from '@/store/useStore';
@@ -180,9 +180,10 @@ const fadeUp = {
 };
 
 export function Publication4491GuideContent({ activeSlug, onContentReady }: Publication4491GuideContentProps) {
-  const { language } = useStore();
+  const { language, theme } = useStore();
   const lang = language as 'en' | 'es';
   const t = translations[lang];
+  const isDark = theme === 'dark';
   const [sections, setSections] = useState<SectionChunk[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -225,8 +226,18 @@ export function Publication4491GuideContent({ activeSlug, onContentReady }: Publ
     return (
       <div className="flex items-center justify-center py-24">
         <div className="text-center">
-          <Loader2 className="w-10 h-10 animate-spin text-slate-400 mx-auto mb-4" />
-          <p className="text-slate-500 text-sm">{t.guide.loadingGuide}</p>
+          <div className="flex justify-center mb-6">
+            <Circles
+              height={80}
+              width={80}
+              color={isDark ? "#60a5fa" : "#3b82f6"}
+              wrapperStyle={{}}
+              wrapperClass=""
+              visible={true}
+              ariaLabel="circles-loading"
+            />
+          </div>
+          <p className="text-slate-500 dark:text-slate-400 text-sm">{t.guide.loadingGuide}</p>
         </div>
       </div>
     );
@@ -234,8 +245,8 @@ export function Publication4491GuideContent({ activeSlug, onContentReady }: Publ
 
   if (error) {
     return (
-      <div className="rounded-xl bg-rose-50 border border-rose-200 p-6 text-center">
-        <p className="text-rose-700">{t.guide.couldNotLoad} {error}</p>
+      <div className="rounded-xl bg-rose-50 dark:bg-rose-900/30 border border-rose-200 dark:border-rose-800 p-6 text-center">
+        <p className="text-rose-700 dark:text-rose-300">{t.guide.couldNotLoad} {error}</p>
       </div>
     );
   }
@@ -258,8 +269,8 @@ export function Publication4491GuideContent({ activeSlug, onContentReady }: Publ
               htmlContent={active.html}
               className={cn(
                 '[&_.guide-section-anchor]:pt-0 [&_.guide-section-anchor]:mb-6',
-                '[&_.guide-abbr]:cursor-pointer [&_.guide-abbr]:font-semibold [&_.guide-abbr]:border-b-2 [&_.guide-abbr]:border-blue-500/40 [&_.guide-abbr]:hover:border-blue-600',
-                '[&_.guide-abbr]:text-blue-700 [&_.guide-abbr]:hover:text-blue-800 [&_.guide-abbr]:bg-blue-50/80 [&_.guide-abbr]:hover:bg-blue-100/90 [&_.guide-abbr]:px-0.5 [&_.guide-abbr]:rounded-sm [&_.guide-abbr]:no-underline [&_.guide-abbr]:transition-colors'
+                '[&_.guide-abbr]:cursor-pointer [&_.guide-abbr]:font-semibold [&_.guide-abbr]:border-b-2 [&_.guide-abbr]:border-blue-500/40 [&_.guide-abbr]:dark:border-blue-400/50 [&_.guide-abbr]:hover:border-blue-600 [&_.guide-abbr]:dark:hover:border-blue-400',
+                '[&_.guide-abbr]:text-blue-700 [&_.guide-abbr]:dark:text-blue-400 [&_.guide-abbr]:hover:text-blue-800 [&_.guide-abbr]:dark:hover:text-blue-300 [&_.guide-abbr]:bg-blue-50/80 [&_.guide-abbr]:dark:bg-blue-900/40 [&_.guide-abbr]:hover:bg-blue-100/90 [&_.guide-abbr]:dark:hover:bg-blue-900/60 [&_.guide-abbr]:px-0.5 [&_.guide-abbr]:rounded-sm [&_.guide-abbr]:no-underline [&_.guide-abbr]:transition-colors'
               )}
             />
           </motion.div>
@@ -268,7 +279,7 @@ export function Publication4491GuideContent({ activeSlug, onContentReady }: Publ
             key="empty"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            className="text-slate-500 text-center py-12"
+            className="text-slate-500 dark:text-slate-400 text-center py-12"
           >
             {t.guide.selectTopic}
           </motion.p>

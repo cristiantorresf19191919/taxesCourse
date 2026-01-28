@@ -36,14 +36,14 @@ export function HeroTracker() {
           </motion.div>
         </div>
         <div className="min-w-0">
-          <div className="text-[10px] sm:text-xs text-gray-500 font-semibold uppercase tracking-wider truncate">{t.tracker.levelLabel}</div>
+          <div className="text-[10px] sm:text-xs text-gray-500 dark:text-slate-400 font-semibold uppercase tracking-wider truncate">{t.tracker.levelLabel}</div>
           <AnimatePresence mode='wait'>
             <motion.div 
               key={xp}
               initial={{ opacity: 0, y: 5 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -5 }}
-              className="text-xs sm:text-sm font-bold text-gray-900 truncate"
+              className="text-xs sm:text-sm font-bold text-gray-900 dark:text-white truncate"
             >
               {xp} XP
             </motion.div>
@@ -51,14 +51,14 @@ export function HeroTracker() {
         </div>
       </div>
 
-      <div className="hidden sm:block h-6 w-px bg-gray-200 shrink-0" />
+      <div className="hidden sm:block h-6 w-px bg-gray-200 dark:bg-slate-700 shrink-0" />
 
       <div className="flex-1 min-w-0 max-w-[140px] sm:max-w-none">
         <div className="flex justify-between text-[10px] sm:text-xs mb-1 sm:mb-1.5">
-          <span className="text-gray-500 font-medium truncate mr-1">{t.tracker.nextRank}</span>
-          <span className="text-blue-600 font-bold shrink-0">{Math.round(progressToNextLevel)}%</span>
+          <span className="text-gray-500 dark:text-slate-400 font-medium truncate mr-1">{t.tracker.nextRank}</span>
+          <span className="text-blue-600 dark:text-blue-400 font-bold shrink-0">{Math.round(progressToNextLevel)}%</span>
         </div>
-        <Progress.Root className="h-1.5 sm:h-2 w-full bg-gray-100 rounded-full overflow-hidden" value={progressToNextLevel}>
+        <Progress.Root className="h-1.5 sm:h-2 w-full bg-gray-100 dark:bg-slate-800 rounded-full overflow-hidden" value={progressToNextLevel}>
           <motion.div 
             className="h-full bg-gradient-to-r from-blue-500 to-indigo-600"
             initial={{ width: 0 }}

@@ -3,12 +3,14 @@
 import { useEffect, useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { HtmlContent } from './HtmlContent';
-import { Loader2 } from 'lucide-react';
+import { Circles } from 'react-loader-spinner';
 import { pub4012Toc, type TocEntry } from '@/data/pub4012Toc';
 import { pub4012Definitions, pub4012TermOrder } from '@/data/pub4012';
 import { useStore } from '@/store/useStore';
 import { translations } from '@/data/translations';
+import { pub4012Translations } from '@/data/pub4012Translations';
 import { cn, slugifyTerm } from '@/lib/utils';
+import { Publication4012Components } from './publication4012';
 
 export type SectionChunk = { slug: string; html: string };
 
@@ -180,14 +182,60 @@ const fadeUp = {
 };
 
 export function Publication4012GuideContent({ activeSlug, onContentReady }: Publication4012GuideContentProps) {
-  const { language } = useStore();
+  const { language, theme } = useStore();
   const lang = language as 'en' | 'es';
   const t = translations[lang];
+  const isDark = theme === 'dark';
   const [sections, setSections] = useState<SectionChunk[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const onReadyRef = useRef(onContentReady);
   onReadyRef.current = onContentReady;
+
+  /** Translate English text content to Spanish in HTML */
+  function translateHtmlToSpanish(html: string): string {
+    // Use comprehensive translations from the translations file
+    // Order matters: longer phrases first to avoid partial matches
+    // The translations array is already sorted by length (longest first)
+    let translated = html;
+    
+    // Replace English text with Spanish translations
+    // Process text nodes while preserving HTML structure
+    for (const [en, es] of pub4012Translations) {
+      // Create flexible pattern that handles HTML entities
+      // Replace common characters with patterns that match both the character and HTML entities
+      let flexiblePattern = escapeRegex(en)
+        .replace(/'/g, "(?:'|&#x2019;|&#8217;)")  // Apostrophe variations
+        .replace(/–/g, "(?:–|&#x2013;|&#8211;)")  // En dash
+        .replace(/"/g, '(?:"|&#x201c;|&#x201d;|&#8220;|&#8221;)')  // Quote variations
+        .replace(/&/g, '(?:&|&amp;)')              // Ampersand
+        .replace(/\s+/g, '\\s+');                    // Whitespace
+      
+      // Split HTML into tags and text nodes
+      const parts = translated.split(/(<[^>]+>)/);
+      translated = parts.map(part => {
+        // Only process text nodes (not HTML tags)
+        if (part.startsWith('<')) {
+          return part;
+        }
+        // Replace English text with Spanish in text nodes (case-insensitive)
+        // Use the flexible pattern that handles HTML entities
+        return part.replace(new RegExp(flexiblePattern, 'gi'), (match) => {
+          // Preserve original case pattern if possible
+          if (match === match.toUpperCase()) {
+            return es.toUpperCase();
+          } else if (match === match.toLowerCase()) {
+            return es.toLowerCase();
+          } else if (match[0] === match[0]?.toUpperCase()) {
+            return es.charAt(0).toUpperCase() + es.slice(1);
+          }
+          return es;
+        });
+      }).join('');
+    }
+
+    return translated;
+  }
 
   useEffect(() => {
     let mounted = true;
@@ -197,9 +245,11 @@ export function Publication4012GuideContent({ activeSlug, onContentReady }: Publ
         // Try to load language-specific file, fallback to English
         const filePath = lang === 'es' ? '/p4012_es.html' : '/p4012.html';
         let res = await fetch(filePath);
-        // If Spanish file doesn't exist, fallback to English
+        let useTranslation = false;
+        // If Spanish file doesn't exist, fallback to English and translate
         if (!res.ok && lang === 'es') {
           res = await fetch('/p4012.html');
+          useTranslation = true;
         }
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const raw = await res.text();
@@ -207,7 +257,9 @@ export function Publication4012GuideContent({ activeSlug, onContentReady }: Publ
         const body = bodyMatch ? bodyMatch[1] : raw;
         const stripped = stripLinks(body);
         const skipped = skipIntroPages(stripped, lang);
-        const withIds = injectSectionIds(skipped, pub4012Toc, lang);
+        // Translate to Spanish if needed
+        const processed = useTranslation && lang === 'es' ? translateHtmlToSpanish(skipped) : skipped;
+        const withIds = injectSectionIds(processed, pub4012Toc, lang);
         const withAbbr = injectAbbreviations(withIds, lang);
         const chunks = splitHtmlBySections(withAbbr, pub4012Toc);
         if (!mounted) return;
@@ -225,21 +277,33 @@ export function Publication4012GuideContent({ activeSlug, onContentReady }: Publ
     return () => { mounted = false; };
   }, [lang]);
 
-  if (loading) {
+  const Component = activeSlug ? Publication4012Components[activeSlug] : null;
+
+  if (loading && !Component) {
     return (
       <div className="flex items-center justify-center py-24">
         <div className="text-center">
-          <Loader2 className="w-10 h-10 animate-spin text-slate-400 mx-auto mb-4" />
-          <p className="text-slate-500 text-sm">{t.guide.loadingGuide}</p>
+          <div className="flex justify-center mb-6">
+            <Circles
+              height={80}
+              width={80}
+              color={isDark ? "#60a5fa" : "#3b82f6"}
+              wrapperStyle={{}}
+              wrapperClass=""
+              visible={true}
+              ariaLabel="circles-loading"
+            />
+          </div>
+          <p className="text-muted-foreground text-sm">{t.guide.loadingGuide}</p>
         </div>
       </div>
     );
   }
 
-  if (error) {
+  if (error && !Component) {
     return (
-      <div className="rounded-xl bg-rose-50 border border-rose-200 p-6 text-center">
-        <p className="text-rose-700">{t.guide.couldNotLoad} {error}</p>
+      <div className="rounded-xl bg-destructive/10 border border-destructive/20 p-6 text-center">
+        <p className="text-destructive-foreground">{t.guide.couldNotLoad} {error}</p>
       </div>
     );
   }
@@ -249,7 +313,18 @@ export function Publication4012GuideContent({ activeSlug, onContentReady }: Publ
   return (
     <div className="min-h-[40vh] relative">
       <AnimatePresence mode="wait" initial={false}>
-        {active ? (
+        {Component ? (
+          <motion.div
+            key={activeSlug}
+            initial={fadeUp.initial}
+            animate={fadeUp.animate}
+            exit={fadeUp.exit}
+            transition={fadeUp.transition}
+            className="w-full"
+          >
+            <Component />
+          </motion.div>
+        ) : active ? (
           <motion.div
             key={active.slug}
             initial={fadeUp.initial}
@@ -262,8 +337,8 @@ export function Publication4012GuideContent({ activeSlug, onContentReady }: Publ
               htmlContent={active.html}
               className={cn(
                 '[&_.guide-section-anchor]:pt-0 [&_.guide-section-anchor]:mb-6',
-                '[&_.guide-abbr]:cursor-pointer [&_.guide-abbr]:font-semibold [&_.guide-abbr]:border-b-2 [&_.guide-abbr]:border-blue-500/40 [&_.guide-abbr]:hover:border-blue-600',
-                '[&_.guide-abbr]:text-blue-700 [&_.guide-abbr]:hover:text-blue-800 [&_.guide-abbr]:bg-blue-50/80 [&_.guide-abbr]:hover:bg-blue-100/90 [&_.guide-abbr]:px-0.5 [&_.guide-abbr]:rounded-sm [&_.guide-abbr]:no-underline [&_.guide-abbr]:transition-colors'
+                '[&_.guide-abbr]:cursor-pointer [&_.guide-abbr]:font-semibold [&_.guide-abbr]:border-b-2 [&_.guide-abbr]:border-blue-500/40 [&_.guide-abbr]:dark:border-blue-400/50 [&_.guide-abbr]:hover:border-blue-600 [&_.guide-abbr]:dark:hover:border-blue-400',
+                '[&_.guide-abbr]:text-blue-700 [&_.guide-abbr]:dark:text-blue-400 [&_.guide-abbr]:hover:text-blue-800 [&_.guide-abbr]:dark:hover:text-blue-300 [&_.guide-abbr]:bg-blue-50/80 [&_.guide-abbr]:dark:bg-blue-900/40 [&_.guide-abbr]:hover:bg-blue-100/90 [&_.guide-abbr]:dark:hover:bg-blue-900/60 [&_.guide-abbr]:px-0.5 [&_.guide-abbr]:rounded-sm [&_.guide-abbr]:no-underline [&_.guide-abbr]:transition-colors'
               )}
             />
           </motion.div>
@@ -272,7 +347,7 @@ export function Publication4012GuideContent({ activeSlug, onContentReady }: Publ
             key="empty"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            className="text-slate-500 text-center py-12"
+            className="text-muted-foreground text-center py-12"
           >
             {t.guide.selectTopic}
           </motion.p>

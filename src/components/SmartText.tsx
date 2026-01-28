@@ -99,7 +99,7 @@ export function SmartText({ content, className, language = 'en' }: SmartTextProp
       <ReactMarkdown
         components={{
           p: ({ children }) => (
-            <p className="mb-4 text-gray-700 text-base sm:text-lg leading-7 sm:leading-8">
+            <p className="mb-4 text-gray-700 dark:text-slate-300 text-base sm:text-lg leading-7 sm:leading-8">
               {React.Children.map(children, (child) => {
                 if (typeof child === 'string') {
                   return <GlossaryText text={child} {...glossaryProps} />;
@@ -109,15 +109,15 @@ export function SmartText({ content, className, language = 'en' }: SmartTextProp
             </p>
           ),
           h1: ({ children }) => (
-            <h1 className="text-2xl sm:text-3xl font-display font-bold text-gray-900 mt-6 sm:mt-8 mb-3 sm:mb-4">{children}</h1>
+            <h1 className="text-2xl sm:text-3xl font-display font-bold text-gray-900 dark:text-white mt-6 sm:mt-8 mb-3 sm:mb-4">{children}</h1>
           ),
           h2: ({ children }) => (
-            <h2 className="text-xl sm:text-2xl font-display font-bold text-gray-800 mt-6 sm:mt-8 mb-3 sm:mb-4 border-l-4 border-blue-500 pl-3 sm:pl-4">
+            <h2 className="text-xl sm:text-2xl font-display font-bold text-gray-800 dark:text-slate-200 mt-6 sm:mt-8 mb-3 sm:mb-4 border-l-4 border-blue-500 dark:border-blue-400 pl-3 sm:pl-4">
               {children}
             </h2>
           ),
           h3: ({ children }) => (
-            <h3 className="text-lg sm:text-xl font-display font-bold text-gray-800 mt-4 sm:mt-6 mb-2 sm:mb-3">{children}</h3>
+            <h3 className="text-lg sm:text-xl font-display font-bold text-gray-800 dark:text-slate-200 mt-4 sm:mt-6 mb-2 sm:mb-3">{children}</h3>
           ),
           ul: ({ children }) => (
             <ul className="space-y-2 mb-4 sm:mb-6 list-disc list-outside ml-4 sm:ml-5 marker:text-blue-500">
@@ -126,7 +126,7 @@ export function SmartText({ content, className, language = 'en' }: SmartTextProp
           ),
           li: ({ children }) => (
             <li className="pl-1 text-base sm:text-lg">
-              <span className="text-gray-700">
+              <span className="text-gray-700 dark:text-slate-300">
                 {React.Children.map(children, (child) => {
                   if (typeof child === 'string') {
                     return <GlossaryText text={child} {...glossaryProps} />;
@@ -137,7 +137,7 @@ export function SmartText({ content, className, language = 'en' }: SmartTextProp
             </li>
           ),
           a: ({ href, children }) => {
-            if (!href) return <span className="text-gray-500">{children}</span>;
+            if (!href) return <span className="text-gray-500 dark:text-slate-400">{children}</span>;
             if (
               href.includes('.jsp') ||
               (href.match(/\d{2}_\d{2}_\d{3}/) && !href.startsWith('http'))
@@ -147,7 +147,7 @@ export function SmartText({ content, className, language = 'en' }: SmartTextProp
                 return (
                   <a
                     href={`/workout/${idMatch[1]}`}
-                    className="text-blue-600 hover:text-blue-800 underline decoration-blue-300 underline-offset-2 transition-colors font-medium"
+                    className="text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 underline decoration-blue-300 dark:decoration-blue-500 underline-offset-2 transition-colors font-medium"
                   >
                     {children}
                   </a>
@@ -157,7 +157,7 @@ export function SmartText({ content, className, language = 'en' }: SmartTextProp
             return (
               <a
                 href={href}
-                className="text-blue-600 hover:text-blue-800 underline decoration-blue-300 underline-offset-2 transition-colors font-medium"
+                className="text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 underline decoration-blue-300 dark:decoration-blue-500 underline-offset-2 transition-colors font-medium"
               >
                 {children}
               </a>

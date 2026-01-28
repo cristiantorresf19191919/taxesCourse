@@ -169,13 +169,13 @@ export function InteractiveQuiz({ questions, language, title }: InteractiveQuizP
               className={`w-full text-left p-3 sm:p-4 rounded-xl border-2 transition-all ${
                 showResult
                   ? isCorrectOption
-                    ? 'bg-green-50 border-green-500 text-green-900'
+                    ? 'bg-green-50 dark:bg-green-900/30 border-green-500 dark:border-green-400 text-green-900 dark:text-green-100'
                     : isSelected
-                    ? 'bg-red-50 border-red-500 text-red-900'
-                    : 'bg-gray-50 border-gray-200 text-gray-700'
+                    ? 'bg-red-50 dark:bg-red-900/30 border-red-500 dark:border-red-400 text-red-900 dark:text-red-100'
+                    : 'bg-gray-50 dark:bg-slate-800 border-gray-200 dark:border-slate-700 text-gray-700 dark:text-slate-300'
                   : isSelected
-                  ? 'bg-blue-50 border-blue-500 text-blue-900'
-                  : 'bg-white border-gray-200 text-gray-700 hover:border-blue-300 hover:bg-blue-50'
+                  ? 'bg-blue-50 dark:bg-blue-900/30 border-blue-500 dark:border-blue-400 text-blue-900 dark:text-blue-100'
+                  : 'bg-white dark:bg-slate-800 border-gray-200 dark:border-slate-700 text-gray-700 dark:text-slate-300 hover:border-blue-300 dark:hover:border-blue-500 hover:bg-blue-50 dark:hover:bg-blue-900/20'
               } ${selectedAnswer !== null ? 'cursor-default' : 'cursor-pointer'}`}
             >
               <div className="flex items-center gap-2 sm:gap-3">
@@ -183,13 +183,13 @@ export function InteractiveQuiz({ questions, language, title }: InteractiveQuizP
                   className={`w-7 h-7 sm:w-8 sm:h-8 rounded-lg flex items-center justify-center font-bold text-xs sm:text-sm shrink-0 ${
                     showResult
                       ? isCorrectOption
-                        ? 'bg-green-500 text-white'
+                        ? 'bg-green-500 dark:bg-green-600 text-white'
                         : isSelected
-                        ? 'bg-red-500 text-white'
-                        : 'bg-gray-300 text-gray-600'
+                        ? 'bg-red-500 dark:bg-red-600 text-white'
+                        : 'bg-gray-300 dark:bg-slate-700 text-gray-600 dark:text-slate-400'
                       : isSelected
-                      ? 'bg-blue-500 text-white'
-                      : 'bg-gray-200 text-gray-600'
+                      ? 'bg-blue-500 dark:bg-blue-600 text-white'
+                      : 'bg-gray-200 dark:bg-slate-700 text-gray-600 dark:text-slate-400'
                   }`}
                 >
                   {showResult && isCorrectOption ? (

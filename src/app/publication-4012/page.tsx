@@ -72,8 +72,8 @@ export default function Publication4012Page() {
             </div>
             <span>{c.overview.heading}</span>
           </h2>
-          <div className="prose prose-lg max-w-none">
-            <p className="text-base sm:text-lg text-gray-700 leading-relaxed">
+          <div className="prose prose-lg dark:prose-invert max-w-none">
+            <p className="text-base sm:text-lg text-gray-700 dark:text-slate-200 leading-relaxed">
               <AbbreviationText text={c.overview.body} language={lang} termOrder={pub4012TermOrder} definitions={defs} />
             </p>
           </div>

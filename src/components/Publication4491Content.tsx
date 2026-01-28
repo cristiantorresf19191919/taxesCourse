@@ -2,9 +2,12 @@
 
 import { useEffect, useState } from 'react';
 import { HtmlContent } from './HtmlContent';
-import { Loader2 } from 'lucide-react';
+import { Circles } from 'react-loader-spinner';
+import { useStore } from '@/store/useStore';
 
 export function Publication4491Content() {
+  const { theme } = useStore();
+  const isDark = theme === 'dark';
   const [htmlContent, setHtmlContent] = useState<string>('');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -40,8 +43,18 @@ export function Publication4491Content() {
     return (
       <div className="flex items-center justify-center py-16 sm:py-24">
         <div className="text-center">
-          <Loader2 className="w-8 h-8 sm:w-12 sm:h-12 animate-spin text-blue-600 mx-auto mb-4" />
-          <p className="text-gray-600 text-sm sm:text-base">Loading publication content...</p>
+          <div className="flex justify-center mb-6">
+            <Circles
+              height={80}
+              width={80}
+              color={isDark ? "#60a5fa" : "#3b82f6"}
+              wrapperStyle={{}}
+              wrapperClass=""
+              visible={true}
+              ariaLabel="circles-loading"
+            />
+          </div>
+          <p className="text-gray-600 dark:text-gray-300 text-sm sm:text-base">Loading publication content...</p>
         </div>
       </div>
     );
